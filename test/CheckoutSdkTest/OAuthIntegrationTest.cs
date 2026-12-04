@@ -4,6 +4,7 @@ using Checkout.Payments.Request.Source;
 using Checkout.Payments.Sender;
 using Shouldly;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Xunit;
 using Xunit.Sdk;
@@ -43,6 +44,8 @@ namespace Checkout
                 FirstName = "Mr", LastName = "Test", Address = address
             };
 
+            // The sandbox refuses the former marketplace object (marketplace_not_supported) and the
+            // OAuth client's entity requires an allocation (amount_allocations_required).
             var paymentRequest = new PaymentRequest
             {
                 Source = requestCardSource,
@@ -51,7 +54,10 @@ namespace Checkout
                 Amount = 10L,
                 Currency = Currency.EUR,
                 ProcessingChannelId = "pc_a6dabcfa2o3ejghb3sjuotdzzy",
-                Marketplace = new MarketplaceData {SubEntityId = "ent_ocw5i74vowfg2edpy66izhts2u"},
+                AmountAllocations = new List<AmountAllocations>
+                {
+                    new AmountAllocations {Id = "ent_ocw5i74vowfg2edpy66izhts2u", Amount = 10L}
+                },
                 Sender = paymentIndividualSender
             };
 
