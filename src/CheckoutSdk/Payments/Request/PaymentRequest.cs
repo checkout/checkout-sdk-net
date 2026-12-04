@@ -17,7 +17,7 @@ namespace Checkout.Payments.Request
 
         /// <summary>
         /// The source of the payment.
-        /// [Required]
+        /// [Optional]
         /// </summary>
         public AbstractRequestSource Source { get; set; }
 
@@ -25,16 +25,17 @@ namespace Checkout.Payments.Request
         /// The payment amount. To perform a card verification, do not provide the amount or provide a value of 0.
         /// The amount must be provided in the minor currency unit.
         /// [Optional]
-        /// >= 0
-        /// &lt;= 9999999999
+        /// Format: int64
+        /// min 0
+        /// max 9999999999
         /// </summary>
         public long? Amount { get; set; }
 
         /// <summary>
         /// The three-letter ISO currency code.
-        /// [Optional]
-        /// >= 3 characters
-        /// &lt;= 3 characters
+        /// [Required]
+        /// min 3 characters
+        /// max 3 characters
         /// </summary>
         public Currency? Currency { get; set; }
 
@@ -42,7 +43,6 @@ namespace Checkout.Payments.Request
         /// The type of payment. Required for card payments where the cardholder is not present (MOTO, MIT, recurring).
         /// For MITs, must not be set to Regular.
         /// [Optional]
-        /// Enum: "Regular" "Recurring" "MOTO" "Installment" "PayLater" "Unscheduled"
         /// </summary>
         public PaymentType? PaymentType { get; set; } = Payments.PaymentType.Regular;
 
@@ -60,23 +60,22 @@ namespace Checkout.Payments.Request
         public bool? MerchantInitiated { get; set; }
 
         /// <summary>
-        /// A reference you can use to identify the payment (e.g. an order number).
+        /// A reference you can use to identify the payment. For example, an order number.
         /// [Optional]
-        /// &lt;= 80 characters
+        /// max 80 characters
         /// </summary>
         public string Reference { get; set; }
 
         /// <summary>
         /// A description of the payment.
         /// [Optional]
-        /// &lt;= 100 characters
+        /// max 100 characters
         /// </summary>
         public string Description { get; set; }
 
         /// <summary>
         /// The authorization type.
         /// [Optional]
-        /// Enum: "Final" "Estimated"
         /// </summary>
         public AuthorizationType? AuthorizationType { get; set; }
 
@@ -141,7 +140,7 @@ namespace Checkout.Payments.Request
         /// <summary>
         /// The processing channel to be used for the payment.
         /// [Optional]
-        /// ^(pc)_(\w{26})$
+        /// Pattern: ^(pc)_(\w{26})$
         /// </summary>
         public string ProcessingChannelId { get; set; }
 
@@ -149,7 +148,7 @@ namespace Checkout.Payments.Request
         /// An identifier linking the payment to an existing recurring series.
         /// Only pass for MIT transactions in a recurring series.
         /// [Optional]
-        /// &lt;= 100 characters
+        /// max 100 characters
         /// </summary>
         public string PreviousPaymentId { get; set; }
 
@@ -163,7 +162,7 @@ namespace Checkout.Payments.Request
         /// For redirect payment methods, overrides the default success redirect URL configured on your account.
         /// [Optional]
         /// Format: uri
-        /// &lt;= 1024 characters
+        /// max 1024 characters
         /// </summary>
         public string SuccessUrl { get; set; }
 
@@ -171,7 +170,7 @@ namespace Checkout.Payments.Request
         /// For redirect payment methods, overrides the default failure redirect URL configured on your account.
         /// [Optional]
         /// Format: uri
-        /// &lt;= 1024 characters
+        /// max 1024 characters
         /// </summary>
         public string FailureUrl { get; set; }
 
@@ -179,7 +178,7 @@ namespace Checkout.Payments.Request
         /// The IP address used to make the payment. Only accepts IPv4 and IPv6 addresses.
         /// [Optional]
         /// </summary>
-        [Obsolete("Use risk.device.network.ipv4 or risk.device.network.ipv6 instead.", false)]
+        [Obsolete("Use risk.device.network.ipv4 or risk.device.network.ipv6 instead. This property will be removed in the next major version.", false)]
         public string PaymentIp { get; set; }
 
         /// <summary>
@@ -195,14 +194,15 @@ namespace Checkout.Payments.Request
         public PaymentRecipient Recipient { get; set; }
 
         /// <summary>
-        /// Marketplace data for the payment.
+        /// Former marketplace object. Not part of the API: the API rejects a payment request that
+        /// carries it (422 marketplace_not_supported). Use AmountAllocations.
         /// [Optional]
         /// </summary>
-        [Obsolete("This property will be removed in the future, and should not be used. Use AmountAllocations instead.", false)]
+        [Obsolete("Not part of the API: the API rejects a payment request that carries it (422 marketplace_not_supported). Use AmountAllocations instead. This property will be removed in the next major version.", false)]
         public MarketplaceData Marketplace { get; set; }
 
         /// <summary>
-        /// The amount allocations for marketplace payments.
+        /// The sub-entities that the payment is being processed on behalf of.
         /// [Optional]
         /// </summary>
         public IList<AmountAllocations> AmountAllocations { get; set; }

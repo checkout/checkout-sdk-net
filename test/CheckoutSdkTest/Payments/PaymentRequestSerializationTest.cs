@@ -619,5 +619,62 @@ namespace Checkout.Payments
             json.ShouldNotContain("service_ends_on");
             json.ShouldNotContain("0001-01-01");
         }
+
+        // Marketplace (deprecated, kept on the wire until the next major version)
+
+#pragma warning disable CS0618 // the deprecated Marketplace members are exercised on purpose
+        [Fact]
+        public void ShouldSerializeDeprecatedMarketplaceUnchanged()
+        {
+            var request = new PaymentRequest
+            {
+                Amount = 10,
+                Currency = Currency.EUR,
+                Reference = "ref",
+                Marketplace = new MarketplaceData
+                {
+                    SubEntityId = "ent_ocw5i74vowfg2edpy66izhts2u",
+                    SubEntities = new List<MarketplaceDataSubEntity>
+                    {
+                        new MarketplaceDataSubEntity
+                        {
+                            Id = "ent_ocw5i74vowfg2edpy66izhts2u",
+                            Amount = 10,
+                            Reference = "r",
+                            Commission = new MarketplaceDataSubEntity.MarketPlaceCommission
+                            {
+                                Amount = 1,
+                                Percentage = 1.5
+                            }
+                        }
+                    }
+                }
+            };
+
+            var json = Serializer.Serialize(request);
+
+            json.ShouldBe("{\"amount\":10,\"currency\":\"EUR\",\"payment_type\":\"Regular\",\"reference\":\"ref\"," +
+                          "\"marketplace\":{\"sub_entity_id\":\"ent_ocw5i74vowfg2edpy66izhts2u\"," +
+                          "\"sub_entities\":[{\"id\":\"ent_ocw5i74vowfg2edpy66izhts2u\",\"amount\":10,\"reference\":\"r\"," +
+                          "\"commission\":{\"amount\":1,\"percentage\":1.5}}]},\"metadata\":{}}");
+        }
+
+        [Fact]
+        public void ShouldReadSameAllocationFromMarketplaceAndAmountAllocations()
+        {
+            const string json = "{\"id\":\"pay_34ci3kabibfinly3atbrfo4vt4\"," +
+                                "\"marketplace\":{\"sub_entity_id\":\"ent_ocw5i74vowfg2edpy66izhts2u\"," +
+                                "\"sub_entities\":[{\"amount\":10,\"id\":\"ent_ocw5i74vowfg2edpy66izhts2u\"}]}," +
+                                "\"amount_allocations\":[{\"amount\":10,\"id\":\"ent_ocw5i74vowfg2edpy66izhts2u\"}]}";
+
+            var response = (Checkout.Payments.Response.GetPaymentResponse)Serializer.Deserialize(json,
+                typeof(Checkout.Payments.Response.GetPaymentResponse));
+
+            response.Marketplace.SubEntityId.ShouldBe(response.AmountAllocations[0].Id);
+            response.Marketplace.SubEntities[0].Id.ShouldBe(response.AmountAllocations[0].Id);
+            response.Marketplace.SubEntities[0].Amount.ShouldBe(response.AmountAllocations[0].Amount);
+            response.AmountAllocations[0].Amount.ShouldBe(10);
+        }
+#pragma warning restore CS0618
     }
 }
