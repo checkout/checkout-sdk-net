@@ -45,7 +45,7 @@ namespace Checkout.HandlePaymentsAndPayouts.Flow.Requests
         /// <summary>
         /// Deprecated - The Customer's IP address. Only IPv4 and IPv6 addresses are accepted.
         /// </summary>
-        [System.Obsolete("ip_address is deprecated. Use billing.address instead.")]
+        [System.Obsolete("This property is deprecated in the API and has no replacement. It will be removed in the next major version.")]
         public string IpAddress { get; set; }
     }
 }

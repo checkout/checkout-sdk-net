@@ -27,8 +27,10 @@ namespace Checkout.HandlePaymentsAndPayouts.Flow.Requests
         public IList<PaymentMethod> EnabledPaymentMethods { get; set; }
 
         /// <summary>
-        /// Specifies which payment method options to not present to the customer. If the same payment method is
-        /// also in enabled_payment_methods, this value is overridden.
+        /// Specifies which payment method options to not present to the customer. If you specify the same payment
+        /// method in this field and in enabled_payment_methods, the disabled_payment_methods value will be
+        /// overridden. Any payment method options not explicitly specified in this field will be presented to the
+        /// customer by default.
         /// [Optional]
         /// </summary>
         public IList<PaymentMethod> DisabledPaymentMethods { get; set; }
@@ -40,7 +42,7 @@ namespace Checkout.HandlePaymentsAndPayouts.Flow.Requests
         public PaymentMethodConfiguration PaymentMethodConfiguration { get; set; }
 
         /// <summary>
-        /// Configures the parameters for customer retries (payment attempts performed by the customer).
+        /// Configuration for asynchronous retries.
         /// [Optional]
         /// </summary>
         public CustomerRetry CustomerRetry { get; set; }
@@ -48,9 +50,11 @@ namespace Checkout.HandlePaymentsAndPayouts.Flow.Requests
         /// <summary>
         /// The Customer's IP address. Only IPv4 and IPv6 addresses are accepted.
         /// [Optional]
+        /// Format: ipv4
+        /// max 45 characters
         /// Deprecated
         /// </summary>
-        [Obsolete("This property is deprecated in the API.", false)]
+        [Obsolete("This property is deprecated in the API and has no replacement. It will be removed in the next major version.", false)]
         public string IpAddress { get; set; }
     }
 }
