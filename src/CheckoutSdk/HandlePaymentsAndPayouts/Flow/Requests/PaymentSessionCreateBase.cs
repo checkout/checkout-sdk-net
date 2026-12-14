@@ -17,37 +17,44 @@ namespace Checkout.HandlePaymentsAndPayouts.Flow.Requests
     public abstract class PaymentSessionCreateBase : PaymentSessionInfo
     {
         /// <summary>
-        /// Specifies whether to capture the payment, if applicable. Default: true
+        /// Specifies whether to capture the payment, if applicable.
+        /// [Optional]
+        /// Default: true
         /// </summary>
         public bool? Capture { get; set; } = true;
 
         /// <summary>
-        /// Must be specified for card-not-present (CNP) payments. Default: "Regular"
-        /// Enum: "Regular" "Recurring" "MOTO" "Installment" "Unscheduled"
+        /// Must be specified for card-not-present (CNP) payments. For example, a recurring mail
+        /// order / telephone order (MOTO) payment.
+        /// [Optional]
+        /// Default: "Regular"
         /// </summary>
         public PaymentType? PaymentType { get; set; } = Checkout.Payments.PaymentType.Regular;
 
         /// <summary>
-        /// Creates a translated version of the page in the specified language. Default: "en-GB"
+        /// Creates a translated version of the page in the specified language.
+        /// [Optional]
+        /// Default: "en-GB"
         /// </summary>
         public LocaleType? Locale { get; set; } = LocaleType.EnGb;
 
         /// <summary>
         /// The authorization type.
         /// [Optional]
-        /// Enum: "Final" "Estimated"
         /// Default: "Final"
         /// </summary>
         public AuthorizationType? AuthorizationType { get; set; }
 
         /// <summary>
         /// A description for the payment.
+        /// [Optional]
         /// max 100 characters
         /// </summary>
         public string Description { get; set; }
 
         /// <summary>
         /// The merchant's display name.
+        /// [Optional]
         /// max 255 characters
         /// </summary>
         public string DisplayName { get; set; }
@@ -60,6 +67,7 @@ namespace Checkout.HandlePaymentsAndPayouts.Flow.Requests
 
         /// <summary>
         /// Configures the risk assessment performed during payment processing.
+        /// [Optional]
         /// </summary>
         public RiskRequest Risk { get; set; }
     }

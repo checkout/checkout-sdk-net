@@ -5,7 +5,7 @@ namespace Checkout.HandlePaymentsAndPayouts.Flow.Entities
     /// <summary>
     /// The payment method options for Flow. Sent in enabled_payment_methods and disabled_payment_methods
     /// of a payment session request, and returned as the payment method type of a payment submission
-    /// response. The value remember_me is supported by the API but not listed in the public specification.
+    /// response. The value remember_me is also supported.
     /// </summary>
     public enum PaymentMethod
     {

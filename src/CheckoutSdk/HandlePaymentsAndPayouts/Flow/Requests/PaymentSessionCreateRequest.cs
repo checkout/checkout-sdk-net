@@ -52,7 +52,7 @@ namespace Checkout.HandlePaymentsAndPayouts.Flow.Requests
         /// [Optional]
         /// Format: ipv4
         /// max 45 characters
-        /// Deprecated
+        /// Deprecated: no replacement.
         /// </summary>
         [Obsolete("This property is deprecated in the API and has no replacement. It will be removed in the next major version.", false)]
         public string IpAddress { get; set; }

@@ -140,8 +140,7 @@ namespace Checkout.HandlePaymentsAndPayouts.Flow
 
         private static readonly List<string> SpecPaymentMethodValues = new List<string>
         {
-            // Spec enum PaymentInterfacesPaymentMethodEnum, plus remember_me, which the API supports
-            // but the public specification does not list.
+            // Spec enum PaymentInterfacesPaymentMethodEnum, plus remember_me, which the API also supports.
             "alipay_cn", "alipay_hk", "alma", "applepay", "bancontact", "benefit", "bizum", "blik", "card",
             "dana", "eps", "gcash", "googlepay", "ideal", "kakaopay", "klarna", "knet", "mbway", "mobilepay",
             "multibanco", "octopus", "p24", "paynow", "paypal", "plaid", "qpay", "remember_me", "sepa",
