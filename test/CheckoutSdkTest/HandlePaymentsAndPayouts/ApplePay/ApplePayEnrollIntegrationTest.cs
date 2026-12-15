@@ -13,7 +13,7 @@ namespace Checkout.HandlePaymentsAndPayouts.ApplePay
         {
         }
 
-        [Fact]
+        [Fact(Skip = "This test requires OAuth credentials and domain verification")]
         public async Task EnrollDomain_ShouldSucceed()
         {
             // Arrange
