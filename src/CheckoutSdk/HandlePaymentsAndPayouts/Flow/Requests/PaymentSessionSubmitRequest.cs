@@ -26,26 +26,35 @@ namespace Checkout.HandlePaymentsAndPayouts.Flow.Requests
         /// Specifies whether to capture the payment, if applicable.
         /// Leave this property unset to keep the value provided when the payment session was
         /// created. If it was not provided then either, the API applies its default of true.
+        /// [Optional]
+        /// Default: true
         /// </summary>
         public bool? Capture { get; set; }
 
         /// <summary>
-        /// Must be specified for card-not-present (CNP) payments.
+        /// Must be specified for card-not-present (CNP) payments. For example, a recurring mail
+        /// order / telephone order (MOTO) payment.
         /// Leave this property unset to keep the value provided when the payment session was
         /// created. If it was not provided then either, the API applies its default of "Regular".
-        /// Enum: "Regular" "Recurring" "MOTO" "Installment" "Unscheduled"
+        /// [Optional]
+        /// Default: "Regular"
         /// </summary>
         public PaymentType? PaymentType { get; set; }
 
         /// <summary>
         /// Configurations for payment method-specific settings.
+        /// [Optional]
         /// </summary>
         public PaymentMethodConfiguration PaymentMethodConfiguration { get; set; }
 
         /// <summary>
-        /// Deprecated - The Customer's IP address. Only IPv4 and IPv6 addresses are accepted.
+        /// The Customer's IP address. Only IPv4 and IPv6 addresses are accepted.
+        /// [Optional]
+        /// Format: ipv4
+        /// max 45 characters
+        /// Deprecated: no replacement.
         /// </summary>
-        [System.Obsolete("ip_address is deprecated. Use billing.address instead.")]
+        [System.Obsolete("This property is deprecated in the API and has no replacement. It will be removed in the next major version.")]
         public string IpAddress { get; set; }
     }
 }

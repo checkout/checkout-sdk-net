@@ -72,7 +72,7 @@ namespace Checkout.Payments.Hosted
         /// [Optional]
         /// Deprecated
         /// </summary>
-        [Obsolete("This property is deprecated in the API.", false)]
+        [Obsolete("This property is deprecated in the API and has no replacement. It will be removed in the next major version.", false)]
         public string PaymentIp { get; set; }
 
         /// <summary>
