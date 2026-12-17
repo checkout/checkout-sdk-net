@@ -22,8 +22,9 @@ namespace Checkout
 
         /// <summary>
         /// Sets the merchant-specific subdomain, typically your client ID excluding the
-        /// cli_ prefix (Private Link merchants keep their pl- prefix). Required unless
-        /// UseLegacyDomain() is called. See https://api-reference.checkout.com/#section/Base-URLs
+        /// cli_ prefix (Private Link merchants keep their pl- prefix). The pl- prefix applies to
+        /// the API host only; the OAuth token request uses the subdomain without it. Required
+        /// unless UseLegacyDomain() is called. See https://api-reference.checkout.com/#section/Base-URLs
         /// </summary>
         public AbstractCheckoutSdkBuilder<T> EnvironmentSubdomain(string subdomain)
         {

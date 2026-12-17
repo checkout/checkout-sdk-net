@@ -553,6 +553,30 @@ namespace Checkout
             sent.Count.ShouldBe(1);
         }
 
+        [Theory]
+        [InlineData(Environment.Sandbox, "pl-vkuhvk4v", "https://vkuhvk4v.access.sandbox.checkout.com/connect/token")]
+        [InlineData(Environment.Production, "pl-vkuhvk4v", "https://vkuhvk4v.access.checkout.com/connect/token")]
+        [InlineData(Environment.Sandbox, "vkuhvk4v", "https://vkuhvk4v.access.sandbox.checkout.com/connect/token")]
+        [InlineData(Environment.Production, "vkuhvk4v", "https://vkuhvk4v.access.checkout.com/connect/token")]
+        public void ShouldRequestTheTokenFromTheSubdomainAccessHostWithoutThePrivateLinkPrefix(Environment environment,
+            string subdomain, string expectedTokenUri)
+        {
+            var sent = new List<HttpRequestMessage>();
+            using var httpClient = new HttpClient(HandlerReturning(() => Json(HttpStatusCode.OK, ValidTokenBody), sent).Object);
+
+            CheckoutSdk.Builder()
+                .OAuth()
+                .ClientCredentials("test_client_id", "test_client_secret")
+                .Environment(environment)
+                .EnvironmentSubdomain(subdomain)
+                .HttpClientFactory(FactoryFor(httpClient).Object)
+                .Build()
+                .ShouldNotBeNull();
+
+            sent.Count.ShouldBe(1);
+            sent[0].RequestUri.ShouldBe(new Uri(expectedTokenUri));
+        }
+
         [Fact]
         public void ShouldRefuseTokenFromAnotherOriginWithAMerchantClientThatFollowsRedirects()
         {
