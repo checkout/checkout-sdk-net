@@ -32,7 +32,9 @@ namespace CheckoutSDK.Extensions.Configuration
 
         /// <summary>
         /// An explicit OAuth token endpoint. When unset, the endpoint is derived from
-        /// Environment and EnvironmentSubdomain.
+        /// Environment and EnvironmentSubdomain (without a Private Link pl- prefix).
+        /// AuthorizationUri and EnvironmentSubdomain cannot both be set; combine AuthorizationUri
+        /// with UseLegacyDomain for a custom token host.
         /// </summary>
         public Uri AuthorizationUri { get; set; }
 
@@ -48,7 +50,9 @@ namespace CheckoutSDK.Extensions.Configuration
 
         /// <summary>
         /// The merchant-specific subdomain, typically the client ID excluding the cli_
-        /// prefix. Required unless UseLegacyDomain is set.
+        /// prefix (Private Link merchants keep their pl- prefix, which applies to the API
+        /// host only; the OAuth token request uses the subdomain without it). Required
+        /// unless UseLegacyDomain is set.
         /// See https://api-reference.checkout.com/#section/Base-URLs
         /// </summary>
         public string EnvironmentSubdomain { get; set; }

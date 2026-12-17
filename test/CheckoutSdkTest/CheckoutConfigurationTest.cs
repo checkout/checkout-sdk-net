@@ -25,8 +25,9 @@ namespace Checkout
         [InlineData("abc1", "https://abc1.api.sandbox.checkout.com/", "https://abc1.access.sandbox.checkout.com/connect/token")]
         [InlineData("12345domain", "https://12345domain.api.sandbox.checkout.com/", "https://12345domain.access.sandbox.checkout.com/connect/token")]
         [InlineData("1234doma", "https://1234doma.api.sandbox.checkout.com/", "https://1234doma.access.sandbox.checkout.com/connect/token")]
-        [InlineData("pl-vkuhvk4v", "https://pl-vkuhvk4v.api.sandbox.checkout.com/", "https://pl-vkuhvk4v.access.sandbox.checkout.com/connect/token")]
-        [InlineData("pl-abc123", "https://pl-abc123.api.sandbox.checkout.com/", "https://pl-abc123.access.sandbox.checkout.com/connect/token")]
+        [InlineData("pl-vkuhvk4v", "https://pl-vkuhvk4v.api.sandbox.checkout.com/", "https://vkuhvk4v.access.sandbox.checkout.com/connect/token")]
+        [InlineData("pl-abc123", "https://pl-abc123.api.sandbox.checkout.com/", "https://abc123.access.sandbox.checkout.com/connect/token")]
+        [InlineData("plabc123", "https://plabc123.api.sandbox.checkout.com/", "https://plabc123.access.sandbox.checkout.com/connect/token")]
         public void ShouldCreateConfigurationWithSubdomain(string subdomain, string expectedApiUri, string expectedAuthUri)
         {
             var credentials = new StaticKeysSdkCredentials(ValidDefaultSk, ValidDefaultPk);
@@ -65,6 +66,9 @@ namespace Checkout
         [Theory]
         [InlineData("1234prod", "https://1234prod.api.checkout.com/", "https://1234prod.access.checkout.com/connect/token")]
         [InlineData("prodcompany", "https://prodcompany.api.checkout.com/", "https://prodcompany.access.checkout.com/connect/token")]
+        [InlineData("pl-vkuhvk4v", "https://pl-vkuhvk4v.api.checkout.com/", "https://vkuhvk4v.access.checkout.com/connect/token")]
+        [InlineData("pl-abc123", "https://pl-abc123.api.checkout.com/", "https://abc123.access.checkout.com/connect/token")]
+        [InlineData("plabc123", "https://plabc123.api.checkout.com/", "https://plabc123.access.checkout.com/connect/token")]
         public void ShouldCreateConfigurationWithSubdomainForProduction(string subdomain, string expectedApiUri, string expectedAuthUri)
         {
             var credentials = new StaticKeysSdkCredentials(ValidDefaultSk, ValidDefaultPk);

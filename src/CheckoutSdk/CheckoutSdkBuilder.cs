@@ -104,7 +104,7 @@ namespace Checkout
             }
 
             /// <summary>
-            /// Sets a custom token endpoint. When not set, the endpoint is derived from the environment subdomain or the environment.
+            /// Sets a custom token endpoint. When not set, the endpoint is derived from the environment subdomain (without a Private Link pl- prefix, which applies to the API host only) or the environment.
             /// </summary>
             /// <param name="authorizationUri">The absolute URI of the token endpoint; must use https, http is accepted for loopback hosts. Null clears it.</param>
             /// <returns>This builder.</returns>

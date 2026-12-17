@@ -68,14 +68,22 @@ namespace CheckoutSdkTest
             Assert.Contains("invalid environment subdomain", exception.Message);
         }
 
-        [Fact]
-        public void ShouldAddSubdomainForPrivateLinkPrefix()
+        /// <summary>
+        /// Private Link covers the API host only, so the pl- prefix stays on the API URI and is
+        /// dropped from the token URI.
+        /// </summary>
+        [Theory]
+        [InlineData(Environment.Sandbox, "https://pl-vkuhvk4v.api.sandbox.checkout.com/",
+            "https://vkuhvk4v.access.sandbox.checkout.com/connect/token")]
+        [InlineData(Environment.Production, "https://pl-vkuhvk4v.api.checkout.com/",
+            "https://vkuhvk4v.access.checkout.com/connect/token")]
+        public void ShouldKeepPrivateLinkPrefixOnTheApiHostOnly(Environment environment, string expectedApiUri,
+            string expectedAuthUri)
         {
-            var subdomain = "pl-vkuhvk4v";
-            var environmentSubdomain = new EnvironmentSubdomain(Environment.Sandbox, subdomain);
+            var environmentSubdomain = new EnvironmentSubdomain(environment, "pl-vkuhvk4v");
 
-            Assert.Equal($"https://{subdomain}.api.sandbox.checkout.com/", environmentSubdomain.ApiUri.ToString());
-            Assert.Equal($"https://{subdomain}.access.sandbox.checkout.com/connect/token", environmentSubdomain.AuthorizationUri.ToString());
+            Assert.Equal(expectedApiUri, environmentSubdomain.ApiUri.ToString());
+            Assert.Equal(expectedAuthUri, environmentSubdomain.AuthorizationUri.ToString());
         }
     }
 }

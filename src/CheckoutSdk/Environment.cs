@@ -24,28 +24,53 @@ namespace Checkout
         Production
     }
 
+    /// <summary>
+    /// The merchant-specific hosts derived from an environment and a merchant subdomain.
+    /// A Private Link pl- prefix applies to the API host only; the token host always uses the
+    /// subdomain without it. See https://api-reference.checkout.com/#section/Base-URLs
+    /// </summary>
     public class EnvironmentSubdomain
     {
+        private const string PrivateLinkPrefix = "pl-";
+
+        /// <summary>
+        /// The API base URI with the subdomain prepended as given, pl- prefix included.
+        /// </summary>
         public Uri ApiUri { get; }
+
+        /// <summary>
+        /// The OAuth token endpoint with the subdomain prepended. A Private Link pl- prefix
+        /// applies to the API host only, so it is left out of this host.
+        /// </summary>
         public Uri AuthorizationUri { get; }
 
+        /// <summary>
+        /// Creates the merchant-specific hosts for the environment.
+        /// </summary>
+        /// <param name="environment">The environment whose hosts are prefixed.</param>
+        /// <param name="subdomain">The merchant-specific subdomain, typically your client ID excluding the
+        /// cli_ prefix; Private Link merchants keep their pl- prefix.</param>
+        /// <exception cref="CheckoutArgumentException">Thrown when the subdomain is not a valid merchant-specific subdomain</exception>
         public EnvironmentSubdomain(Environment environment, string subdomain)
         {
             ApiUri = CreateUrlWithSubdomain(environment.GetAttribute<EnvironmentAttribute>().ApiUri, subdomain);
-            AuthorizationUri = CreateUrlWithSubdomain(environment.GetAttribute<EnvironmentAttribute>().AuthorizationUri, subdomain);
+            AuthorizationUri = CreateUrlWithSubdomain(environment.GetAttribute<EnvironmentAttribute>().AuthorizationUri,
+                subdomain, PrivateLinkPrefix);
         }
-        
+
+        private static readonly Regex SubdomainRegex =
+            new Regex(@"\A(?:" + Regex.Escape(PrivateLinkPrefix) + @")?[a-z0-9]+\z", RegexOptions.None,
+                TimeSpan.FromMilliseconds(100));
+
         /// <summary>
         /// Applies subdomain transformation to any given URI, prepending the subdomain to the host.
         /// </summary>
         /// <param name="originalUrl">The original URI to transform</param>
         /// <param name="subdomain">The subdomain to prepend</param>
+        /// <param name="prefixToDrop">A leading prefix left out of the host, after the subdomain is validated as given</param>
         /// <returns>The transformed URI with subdomain</returns>
         /// <exception cref="CheckoutArgumentException">Thrown when the subdomain is not a valid merchant-specific subdomain</exception>
-        private static readonly Regex SubdomainRegex =
-            new Regex(@"\A(?:pl-)?[a-z0-9]+\z", RegexOptions.None, TimeSpan.FromMilliseconds(100));
-
-        private static Uri CreateUrlWithSubdomain(Uri originalUrl, string subdomain)
+        private static Uri CreateUrlWithSubdomain(Uri originalUrl, string subdomain, string prefixToDrop = null)
         {
             if (subdomain == null || !SubdomainRegex.IsMatch(subdomain))
             {
@@ -55,8 +80,12 @@ namespace Checkout
                     "https://api-reference.checkout.com/#section/Base-URLs)");
             }
 
+            var hostPrefix = prefixToDrop != null && subdomain.StartsWith(prefixToDrop, StringComparison.Ordinal)
+                ? subdomain.Substring(prefixToDrop.Length)
+                : subdomain;
+
             UriBuilder merchantUrl = new UriBuilder(originalUrl);
-            merchantUrl.Host = subdomain + "." + originalUrl.Host;
+            merchantUrl.Host = hostPrefix + "." + originalUrl.Host;
             merchantUrl.Scheme = originalUrl.Scheme;
             merchantUrl.Port = originalUrl.Port;
 
