@@ -59,7 +59,8 @@ namespace Checkout
         }
 
         private static readonly Regex SubdomainRegex =
-            new Regex(@"\A(?:pl-)?[a-z0-9]+\z", RegexOptions.None, TimeSpan.FromMilliseconds(100));
+            new Regex(@"\A(?:" + Regex.Escape(PrivateLinkPrefix) + @")?[a-z0-9]+\z", RegexOptions.None,
+                TimeSpan.FromMilliseconds(100));
 
         /// <summary>
         /// Applies subdomain transformation to any given URI, prepending the subdomain to the host.

@@ -26,6 +26,8 @@ namespace Checkout
         /// the API host only; the OAuth token request uses the subdomain without it. Required
         /// unless UseLegacyDomain() is called. See https://api-reference.checkout.com/#section/Base-URLs
         /// </summary>
+        /// <param name="subdomain">The merchant-specific subdomain, validated when the client is built.</param>
+        /// <returns>This builder.</returns>
         public AbstractCheckoutSdkBuilder<T> EnvironmentSubdomain(string subdomain)
         {
             _subdomain = subdomain;

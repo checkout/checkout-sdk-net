@@ -33,6 +33,8 @@ namespace CheckoutSDK.Extensions.Configuration
         /// <summary>
         /// An explicit OAuth token endpoint. When unset, the endpoint is derived from
         /// Environment and EnvironmentSubdomain (without a Private Link pl- prefix).
+        /// AuthorizationUri and EnvironmentSubdomain cannot both be set; combine AuthorizationUri
+        /// with UseLegacyDomain for a custom token host.
         /// </summary>
         public Uri AuthorizationUri { get; set; }
 

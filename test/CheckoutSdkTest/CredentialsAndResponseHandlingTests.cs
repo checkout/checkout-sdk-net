@@ -578,6 +578,24 @@ namespace Checkout
         }
 
         [Fact]
+        public void ShouldRefuseAuthorizationUriCombinedWithPrivateLinkSubdomain()
+        {
+            var factory = new Mock<IHttpClientFactory>();
+
+            var ex = Should.Throw<CheckoutArgumentException>(() => CheckoutSdk.Builder()
+                .OAuth()
+                .ClientCredentials("test_client_id", "test_client_secret")
+                .AuthorizationUri(new Uri("https://custom.example.com/connect/token"))
+                .Environment(Environment.Sandbox)
+                .EnvironmentSubdomain("pl-vkuhvk4v")
+                .HttpClientFactory(factory.Object)
+                .Build());
+
+            ex.Message.ShouldContain("cannot both be set");
+            factory.Verify(_ => _.CreateClient(), Times.Never);
+        }
+
+        [Fact]
         public void ShouldRefuseTokenFromAnotherOriginWithAMerchantClientThatFollowsRedirects()
         {
             using var otherOrigin = new LoopbackServer(_ => (HttpStatusCode.OK, ValidTokenBody, null));
