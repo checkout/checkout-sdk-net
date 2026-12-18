@@ -81,6 +81,7 @@ namespace Checkout
                     new ControlGroupControlTypeConverter(),
                     // HandlePaymentsAndPayouts Sources
                     new RequestAPaymentOrPayoutResponseCreatedSourceTypeConverter(),
+                    new AccountHolderResponseTypeConverter(),
                     // Metadata Card Sources
                     new CardMetadataRequestSourceConverter(),
                 }

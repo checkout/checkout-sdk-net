@@ -1,10 +1,8 @@
-using Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.CardSource.AccountHolder.Common;
-
 namespace Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.CardSource.AccountHolder.GovernmentAccountHolder
 {
     /// <summary>
-    /// government account_holder Class
-    /// Information about the account holder of the card
+    /// Information about the government account holder of the card, sent in the account_holder of a payment request
+    /// source.
     /// </summary>
     public class GovernmentAccountHolder : AbstractAccountHolder
     {
@@ -16,18 +14,19 @@ namespace Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.CardSource.Ac
         }
 
         /// <summary>
-        /// The card account holder's company name
+        /// The card account holder's company name.
         /// A valid and legal name must be populated in this field. The populated value cannot be only one character or
-        /// all numeric.
+        /// all non-alphabet.
         /// [Required]
-        /// &lt;= 35
+        /// max 35 characters
         /// </summary>
         public string CompanyName { get; set; }
 
         /// <summary>
-        /// The Account Name Inquiry check result.
-        /// [Required]
+        /// Whether the ANI (account name inquiry) check should be performed with the scheme (Visa or MasterCard).
+        /// The result is returned in the payment response, in source.account_holder.account_name_inquiry.
+        /// [Optional]
         /// </summary>
-        public AccountNameInquiryType? AccountNameInquiry { get; set; }
+        public bool? AccountNameInquiry { get; set; }
     }
 }
