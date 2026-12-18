@@ -38,8 +38,8 @@ namespace Checkout.Payments.Request.Source
         /// Not part of the token source request in the API specification.
         /// [Optional]
         /// </summary>
-        [Obsolete("Not part of the API specification for a token source. This property will be removed in the next " +
-                  "major version.", false)]
+        [Obsolete("Not part of the API specification for a token source. No replacement: stop setting it. This " +
+                  "property will be removed in the next major version.", false)]
         public bool? Stored { get; set; }
 
         /// <summary>

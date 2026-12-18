@@ -3,13 +3,13 @@ using Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.CardSource.Accoun
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
-using System.Reflection;
 
 namespace Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.Util
 {
     /// <summary>
     /// Reads the account_holder of a card source in a payment response into the account holder type named by its
-    /// type field. An unknown or missing type is read as an individual account holder, so the names are kept.
+    /// type field. An unknown or missing type is read as an individual account holder, so the names are kept, and its
+    /// Type is left null because the API did not send a known type.
     /// </summary>
     public class AccountHolderResponseTypeConverter : JsonConverter
     {
@@ -22,10 +22,10 @@ namespace Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.Util
         /// Whether the converter reads the given type.
         /// </summary>
         /// <param name="objectType">The type to read.</param>
-        /// <returns>True for AbstractAccountHolderResponse and its subclasses.</returns>
+        /// <returns>True for AbstractAccountHolderResponse only: a concrete subclass is read as itself.</returns>
         public override bool CanConvert(Type objectType)
         {
-            return typeof(AbstractAccountHolderResponse).GetTypeInfo().IsAssignableFrom(objectType.GetTypeInfo());
+            return objectType == typeof(AbstractAccountHolderResponse);
         }
 
         /// <summary>
@@ -48,8 +48,14 @@ namespace Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.Util
             }
 
             var jObject = JObject.Load(reader);
-            var target = Create(jObject.SelectToken(CheckoutUtils.Type)?.Value<string>()?.ToLowerInvariant());
+            var type = jObject.SelectToken(CheckoutUtils.Type)?.Value<string>()?.ToLowerInvariant();
+            var target = Create(type);
             serializer.Populate(jObject.CreateReader(), target);
+            if (!IsKnownType(type))
+            {
+                target.Type = null;
+            }
+
             return target;
         }
 
@@ -80,6 +86,13 @@ namespace Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.Util
             }
 
             return new IndividualAccountHolderResponse();
+        }
+
+        private static bool IsKnownType(string type)
+        {
+            return CheckoutUtils.GetEnumMemberValue(AccountHolderType.Individual).Equals(type)
+                   || CheckoutUtils.GetEnumMemberValue(AccountHolderType.Corporate).Equals(type)
+                   || CheckoutUtils.GetEnumMemberValue(AccountHolderType.Government).Equals(type);
         }
     }
 }

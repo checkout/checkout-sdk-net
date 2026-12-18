@@ -181,7 +181,8 @@ namespace Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.
         /// <summary>
         /// Information about the account holder of the card: IndividualAccountHolderResponse,
         /// CorporateAccountHolderResponse or GovernmentAccountHolderResponse, from its type. Holds the Account Name
-        /// Inquiry result when the check was requested.
+        /// Inquiry result when the check was requested. An unknown or missing type is read as
+        /// IndividualAccountHolderResponse with a null Type.
         /// [Optional]
         /// </summary>
         public AbstractAccountHolderResponse AccountHolder { get; set; }

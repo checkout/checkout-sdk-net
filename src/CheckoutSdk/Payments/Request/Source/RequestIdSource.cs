@@ -42,16 +42,16 @@ namespace Checkout.Payments.Request.Source
         /// Not part of the ID source request in the API specification.
         /// [Optional]
         /// </summary>
-        [Obsolete("Not part of the API specification for an ID source. This property will be removed in the next " +
-                  "major version.", false)]
+        [Obsolete("Not part of the API specification for an ID source. No replacement: stop setting it. This " +
+                  "property will be removed in the next major version.", false)]
         public bool? Stored { get; set; }
 
         /// <summary>
         /// Not part of the ID source request in the API specification.
         /// [Optional]
         /// </summary>
-        [Obsolete("Not part of the API specification for an ID source. This property will be removed in the next " +
-                  "major version.", false)]
+        [Obsolete("Not part of the API specification for an ID source. No replacement: stop setting it. This " +
+                  "property will be removed in the next major version.", false)]
         public bool? StoreForFutureUse { get; set; }
 
         /// <summary>
