@@ -1,44 +1,57 @@
-﻿using Checkout.Common;
+﻿using System;
+using Checkout.Common;
 using Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.CardSource.AccountHolder;
 
 namespace Checkout.Payments.Request.Source
 {
+    /// <summary>
+    /// An existing payment source, referenced by its identifier.
+    /// </summary>
     public class RequestIdSource : AbstractRequestSource
     {
+        /// <summary>
+        /// Initializes a new instance of the RequestIdSource class.
+        /// </summary>
         public RequestIdSource() : base(PaymentSourceType.Id)
         {
         }
 
         /// <summary>
-        /// The payment source identifier.
+        /// The payment source identifier (for example, a card source identifier).
         /// [Required]
         /// ^(src)_(\w{26})$
         /// </summary>
         public string Id { get; set; }
 
         /// <summary>
-        /// The card verification value/code.
+        /// The card verification value (CVV) or code, if the source is a card. The expected format varies: for
+        /// American Express cards, this should be a 4-digit code; for other cards, this should be a 3-digit code; for
+        /// Checkout.com CVV tokens, this should be an ID value with the prefix tok_.
         /// [Optional]
         /// ^tok_(\w{26})$|^\d{3,4}$
         /// </summary>
         public string Cvv { get; set; }
 
         /// <summary>
-        /// The payment method. Required for ACH payment.
+        /// The payment method. Payment Method required for ACH payment.
         /// [Optional]
         /// </summary>
         public string PaymentMethod { get; set; }
 
         /// <summary>
-        /// Whether the payment uses stored card details.
+        /// Not part of the ID source request in the API specification.
         /// [Optional]
         /// </summary>
+        [Obsolete("Not part of the API specification for an ID source. This property will be removed in the next " +
+                  "major version.", false)]
         public bool? Stored { get; set; }
 
         /// <summary>
-        /// Whether to store the credentials for future use.
+        /// Not part of the ID source request in the API specification.
         /// [Optional]
         /// </summary>
+        [Obsolete("Not part of the API specification for an ID source. This property will be removed in the next " +
+                  "major version.", false)]
         public bool? StoreForFutureUse { get; set; }
 
         /// <summary>
@@ -54,16 +67,16 @@ namespace Checkout.Payments.Request.Source
         public Phone Phone { get; set; }
 
         /// <summary>
-        /// Whether to use the Real-Time Account Updater to update the card information.
+        /// Specifies whether to use the Real-Time Account Updater to update the card information.
         /// [Optional]
         /// </summary>
         public bool? AllowUpdate { get; set; }
 
         /// <summary>
         /// Information about the account holder of the payment instrument.
-        /// Valid types: individual (first_name, last_name, middle_name, account_name_inquiry),
-        /// corporate (company_name, account_name_inquiry),
-        /// government (company_name, account_name_inquiry).
+        /// Use IndividualAccountHolder (first_name, last_name, middle_name), CorporateAccountHolder (company_name) or
+        /// GovernmentAccountHolder (company_name). Set AccountNameInquiry to true to request an Account Name Inquiry
+        /// (ANI) check with the scheme (Visa or MasterCard); the result is in the payment response.
         /// [Optional]
         /// </summary>
         public AbstractAccountHolder AccountHolder { get; set; }

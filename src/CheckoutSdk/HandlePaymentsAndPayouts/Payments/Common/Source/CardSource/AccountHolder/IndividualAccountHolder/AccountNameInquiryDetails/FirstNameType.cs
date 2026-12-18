@@ -1,7 +1,13 @@
+using System;
 using System.Runtime.Serialization;
 
 namespace Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.CardSource.AccountHolder.IndividualAccountHolder.AccountNameInquiryDetails
 {
+    /// <summary>
+    /// The result of the first name check of the Account Name Inquiry.
+    /// </summary>
+    [Obsolete("Response-only type, not part of the payment request. Use Checkout.Common.NameCheckType " +
+              "from the payment response instead. This type will be removed in the next major version.", false)]
     public enum FirstNameType
     {
         [EnumMember(Value = "full_match")]
