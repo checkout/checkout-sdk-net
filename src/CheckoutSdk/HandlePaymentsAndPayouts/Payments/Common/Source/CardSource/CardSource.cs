@@ -1,4 +1,4 @@
-using Checkout.HandlePaymentsAndPayouts.Payments.POSTPayments.Requests.UnreferencedRefundRequest.Destination.Common.AccountHolder;
+using Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.CardSource.AccountHolderResponse;
 using System;
 using System.Collections.Generic;
 
@@ -6,8 +6,7 @@ namespace Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.
     CardSource
 {
     /// <summary>
-    /// card source Class
-    /// The source of the payment
+    /// A card payment source, returned in a payment response.
     /// </summary>
     public class CardSource : AbstractSource
     {
@@ -19,22 +18,24 @@ namespace Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.
         }
 
         /// <summary>
-        /// The expiry month
+        /// The expiry month.
         /// [Required]
-        /// [ 1 .. 2 ] characters  >= 1
-        /// &gt;= 1
+        /// max 2 characters
+        /// min 1 characters
+        /// min 1
         /// </summary>
         public int ExpiryMonth { get; set; }
 
         /// <summary>
-        /// The expiry year
+        /// The expiry year.
         /// [Required]
-        /// 4 characters
+        /// max 4 characters
+        /// min 4 characters
         /// </summary>
         public int ExpiryYear { get; set; }
 
         /// <summary>
-        /// The last four digits of the card number
+        /// The last four digits of the card number.
         /// [Required]
         /// </summary>
         public string Last4 { get; set; }
@@ -46,50 +47,49 @@ namespace Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.
         public string Fingerprint { get; set; }
 
         /// <summary>
-        /// The card issuer's Bank Identification Number (BIN)
+        /// The card issuer's Bank Identification Number (BIN).
         /// [Required]
-        /// &lt;= 8
+        /// max 8 characters
         /// </summary>
         public string Bin { get; set; }
 
         /// <summary>
         /// The payment source identifier that can be used for subsequent payments. For new sources, this will only be
-        /// returned if the payment was approved
+        /// returned if the payment was approved.
         /// [Optional]
         /// </summary>
         public string Id { get; set; }
 
         /// <summary>
-        /// The payment source owner's billing address
+        /// The payment source owner's billing address.
         /// [Optional]
         /// </summary>
         public BillingAddress.BillingAddress BillingAddress { get; set; }
 
         /// <summary>
-        /// The payment source owner's phone number
+        /// The payment source owner's phone number.
         /// [Optional]
         /// </summary>
         public Phone.Phone Phone { get; set; }
 
         /// <summary>
-        /// The cardholder's name
+        /// The cardholder's name.
         /// [Optional]
         /// </summary>
         public string Name { get; set; }
 
         /// <summary>
-        /// The card scheme
+        /// The card scheme.
         /// [Optional]
         /// </summary>
         public string Scheme { get; set; }
 
         /// <summary>
-        /// [DEPRECATED]
-        ///  Replaced by local_schemes
-        /// The local co-branded card scheme.
+        /// Replaced by local_schemes. The local co-branded card scheme.
         /// [Optional]
         /// </summary>
-        [Obsolete("This property will be removed in the future, and should not be used.")]
+        [Obsolete("Deprecated in the API specification. Use LocalSchemes instead. This property will be removed in " +
+                  "the next major version.")]
         public string SchemeLocal { get; set; }
 
         /// <summary>
@@ -99,68 +99,69 @@ namespace Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.
         public IList<string> LocalSchemes { get; set; }
 
         /// <summary>
-        /// The card type
+        /// The card type.
         /// [Optional]
         /// </summary>
         public CardType? CardType { get; set; }
 
         /// <summary>
-        /// The card category
+        /// The card category.
         /// [Optional]
         /// </summary>
         public CardCategoryType? CardCategory { get; set; }
 
         /// <summary>
-        /// The card wallet type
+        /// The card wallet type.
         /// [Optional]
         /// </summary>
         public CardWalletType? CardWalletType { get; set; }
 
         /// <summary>
-        /// The name of the card issuer
+        /// The name of the card issuer.
         /// [Optional]
         /// </summary>
         public string Issuer { get; set; }
 
         /// <summary>
-        /// The card issuer's country (two-letter ISO code)
+        /// The card issuer's country (two-letter ISO code).
         /// [Optional]
-        /// 2 characters
+        /// max 2 characters
+        /// min 2 characters
         /// </summary>
         public string IssuerCountry { get; set; }
 
         /// <summary>
-        /// The issuer/card scheme product identifier
+        /// The issuer/card scheme product identifier.
         /// [Optional]
         /// </summary>
         public string ProductId { get; set; }
 
         /// <summary>
-        /// The issuer/card scheme product type
+        /// The issuer/card scheme product type.
         /// [Optional]
         /// </summary>
         public string ProductType { get; set; }
 
         /// <summary>
-        /// The Address Verification System check result
+        /// The Address Verification System check result.
         /// [Optional]
         /// </summary>
         public string AvsCheck { get; set; }
 
         /// <summary>
-        /// The card verification value (CVV) check result
+        /// The card verification value (CVV) check result.
         /// [Optional]
         /// </summary>
         public string CvvCheck { get; set; }
 
         /// <summary>
-        /// A unique reference to the underlying card for network tokens (e.g., Apple Pay, Google Pay)
+        /// A unique reference to the underlying card for network tokens (e.g., Apple Pay, Google Pay).
         /// [Optional]
         /// </summary>
         public string PaymentAccountReference { get; set; }
 
         /// <summary>
-        /// The JWE encrypted full card number that has been updated by real-time account updater.
+        /// The JWE encrypted full card number that has been updated by the Real-Time Account Updater.
         /// [Optional]
         /// </summary>
         public string EncryptedCardNumber { get; set; }
@@ -178,9 +179,19 @@ namespace Checkout.HandlePaymentsAndPayouts.Payments.Common.Source.
         public string AccountUpdateFailureCode { get; set; }
 
         /// <summary>
-        /// Information about the account holder of the card
+        /// Information about the account holder of the card: IndividualAccountHolderResponse,
+        /// CorporateAccountHolderResponse or GovernmentAccountHolderResponse, from its type. Holds the Account Name
+        /// Inquiry result when the check was requested. An unknown or missing type is read as
+        /// IndividualAccountHolderResponse with a null Type.
         /// [Optional]
         /// </summary>
-        public AbstractAccountHolder AccountHolder { get; set; }
+        public AbstractAccountHolderResponse AccountHolder { get; set; }
+
+        /// <summary>
+        /// The card's eligibility for money transfer, non-money transfer and gambling transactions. Only returned if the
+        /// card's eligibility is available.
+        /// [Optional]
+        /// </summary>
+        public CardEligibility.CardEligibility CardEligibility { get; set; }
     }
 }

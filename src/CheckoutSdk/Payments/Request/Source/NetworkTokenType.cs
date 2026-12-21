@@ -2,6 +2,9 @@
 
 namespace Checkout.Payments.Request.Source
 {
+    /// <summary>
+    /// The type of network token.
+    /// </summary>
     public enum NetworkTokenType
     {
         [EnumMember(Value = "vts")]
@@ -11,6 +14,8 @@ namespace Checkout.Payments.Request.Source
         [EnumMember(Value = "applepay")]
         ApplePay,
         [EnumMember(Value = "googlepay")]
-        GooglePay
+        GooglePay,
+        [EnumMember(Value = "samsungpay")]
+        SamsungPay
     }
 }
